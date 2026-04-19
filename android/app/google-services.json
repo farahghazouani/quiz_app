@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "749445035652",
+    "project_id": "quiz-app-live-cd40e",
+    "storage_bucket": "quiz-app-live-cd40e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:749445035652:android:c273284997620ab213b4d1",
+        "android_client_info": {
+          "package_name": "com.quizlive.quiz_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAXuqRwLOAyXXR68-kgDVjr83_-rP8ck-M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
