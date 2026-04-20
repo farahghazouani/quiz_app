@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../constants/app_colors.dart';
 import '../../services/auth_service.dart';
@@ -176,7 +176,7 @@ class HomeScreen extends StatelessWidget {
         boxShadow: [BoxShadow(
           color: Colors.black.withValues(alpha: 0.05),
           blurRadius: 10)]),
-      child: Column(children: const [
+      child: const Column(children: [
         _Step(n: '1', color: AppColors.primary,
           text: 'Crée un quiz avec tes questions'),
         SizedBox(height: 10),

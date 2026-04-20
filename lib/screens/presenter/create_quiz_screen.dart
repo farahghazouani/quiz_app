@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:uuid/uuid.dart';
@@ -301,7 +301,9 @@ class _QuestionEditorState extends State<_QuestionEditor> {
   @override
   void dispose() {
     _qCtrl.dispose();
-    for (var c in _optCtrls) c.dispose();
+    for (var c in _optCtrls) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -392,7 +394,7 @@ class _QuestionEditorState extends State<_QuestionEditor> {
                       style: TextStyle(fontSize: 12,
                         color: AppColors.textMuted)),
                     DropdownButtonFormField<int>(
-                      value: _time,
+                      initialValue: _time,
                       decoration: const InputDecoration(
                         contentPadding:
                           EdgeInsets.symmetric(
@@ -415,7 +417,7 @@ class _QuestionEditorState extends State<_QuestionEditor> {
                       style: TextStyle(fontSize: 12,
                         color: AppColors.textMuted)),
                     DropdownButtonFormField<int>(
-                      value: _points,
+                      initialValue: _points,
                       decoration: const InputDecoration(
                         contentPadding:
                           EdgeInsets.symmetric(

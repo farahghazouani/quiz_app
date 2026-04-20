@@ -14,18 +14,27 @@ class MyQuizzesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final uid = context.read<AuthService>().currentUser?.uid ?? '';
+    final auth = context.watch<AuthService>();
+    final uid  = auth.currentUser?.uid ?? '';
+    final name = auth.userData?['name'] ?? 'Utilisateur';
 
     return Scaffold(
       backgroundColor: AppColors.bgLight,
       appBar: AppBar(
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded),
-          onPressed: () => Navigator.pop(context)),
-        title: const Text('Mes Quiz',
-          style: TextStyle(fontWeight: FontWeight.w700)),
+        automaticallyImplyLeading: false,
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Mes Quiz',
+              style: TextStyle(fontWeight: FontWeight.w800,
+                fontSize: 18)),
+            Text('Bonjour, $name 👋',
+              style: const TextStyle(fontSize: 12,
+                color: Colors.white70)),
+          ],
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.add_rounded, size: 28),
@@ -33,6 +42,34 @@ class MyQuizzesScreen extends StatelessWidget {
             onPressed: () => Navigator.push(context,
               MaterialPageRoute(
                 builder: (_) => const CreateQuizScreen()))),
+          IconButton(
+            icon: const Icon(Icons.logout_rounded),
+            tooltip: 'Se déconnecter',
+            onPressed: () async {
+              final ok = await showDialog<bool>(
+                context: context,
+                builder: (_) => AlertDialog(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20)),
+                  title: const Text('Déconnexion'),
+                  content: const Text(
+                    'Veux-tu te déconnecter ?'),
+                  actions: [
+                    TextButton(
+                      onPressed: () =>
+                        Navigator.pop(context, false),
+                      child: const Text('Annuler')),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.red),
+                      onPressed: () =>
+                        Navigator.pop(context, true),
+                      child: const Text('Déconnecter')),
+                  ]));
+              if (ok == true && context.mounted) {
+                context.read<AuthService>().signOut();
+              }
+            }),
         ],
       ),
       body: StreamBuilder<QuerySnapshot>(
@@ -46,8 +83,7 @@ class MyQuizzesScreen extends StatelessWidget {
               color: AppColors.primary));
           }
           if (snap.hasError) {
-            return Center(child: Text('Erreur: ${snap.error}',
-              style: const TextStyle(color: Colors.red)));
+            return Center(child: Text('Erreur: ${snap.error}'));
           }
           final docs = snap.data?.docs ?? [];
           if (docs.isEmpty) {
@@ -63,8 +99,7 @@ class MyQuizzesScreen extends StatelessWidget {
                     fontWeight: FontWeight.w600)),
                 const SizedBox(height: 6),
                 const Text('Crée ton premier quiz !',
-                  style: TextStyle(color: AppColors.textMuted,
-                    fontSize: 13)),
+                  style: TextStyle(color: AppColors.textMuted)),
                 const SizedBox(height: 20),
                 ElevatedButton.icon(
                   onPressed: () => Navigator.push(context,
@@ -111,8 +146,7 @@ class _QuizCard extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20)),
         title: const Text('Supprimer ?'),
-        content: Text(
-          'Le quiz "${quiz.title}" sera supprimé.'),
+        content: Text('"${quiz.title}" sera supprimé.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -130,12 +164,10 @@ class _QuizCard extends StatelessWidget {
   }
 
   Future<void> _launch(BuildContext context) async {
-    final ts = DateTime.now().millisecondsSinceEpoch;
+    final ts   = DateTime.now().millisecondsSinceEpoch;
     final code = (100000 + ts % 900000).toString();
-    final uid  =
-      context.read<AuthService>().currentUser!.uid;
-
-    final ref = await FirebaseFirestore.instance
+    final uid  = context.read<AuthService>().currentUser!.uid;
+    final ref  = await FirebaseFirestore.instance
       .collection('sessions').add({
         'quizId': docId,
         'quizTitle': quiz.title,
@@ -148,7 +180,6 @@ class _QuizCard extends StatelessWidget {
         'createdAt': FieldValue.serverTimestamp(),
         'questions': quiz.questions.map((q) => q.toMap()).toList(),
       });
-
     if (!context.mounted) return;
     await showDialog(
       context: context,
@@ -161,7 +192,7 @@ class _QuizCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = [AppColors.primary, AppColors.secondary,
       const Color(0xFF8B5CF6), AppColors.accent];
-    final color   = palette[quiz.title.length % palette.length];
+    final color = palette[quiz.title.length % palette.length];
 
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
@@ -174,7 +205,6 @@ class _QuizCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Color bar top
           Container(height: 6,
             decoration: BoxDecoration(
               color: color,
@@ -199,9 +229,8 @@ class _QuizCard extends StatelessWidget {
                             color: AppColors.textDark)),
                         const SizedBox(height: 4),
                         Row(children: [
-                          Icon(Icons.help_outline_rounded,
-                            size: 13,
-                            color: AppColors.textMuted),
+                          const Icon(Icons.help_outline_rounded,
+                            size: 13, color: AppColors.textMuted),
                           const SizedBox(width: 4),
                           Text(
                             '${quiz.questions.length} question'
@@ -222,8 +251,7 @@ class _QuizCard extends StatelessWidget {
                       ],
                     )),
                     IconButton(
-                      icon: const Icon(
-                        Icons.delete_outline_rounded,
+                      icon: const Icon(Icons.delete_outline_rounded,
                         color: Colors.red, size: 20),
                       onPressed: () => _delete(context)),
                   ],
@@ -253,8 +281,8 @@ class _QuizCard extends StatelessWidget {
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10))),
-                      icon: const Icon(
-                        Icons.play_arrow_rounded, size: 20),
+                      icon: const Icon(Icons.play_arrow_rounded,
+                        size: 20),
                       label: const Text('Lancer',
                         style: TextStyle(
                           fontWeight: FontWeight.w700)))),
@@ -341,12 +369,10 @@ class _LaunchDialog extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(
                     horizontal: 20, vertical: 10),
                   decoration: BoxDecoration(
-                    color: AppColors.primary
-                      .withValues(alpha: 0.08),
+                    color: AppColors.primary.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
-                      color: AppColors.primary
-                        .withValues(alpha: 0.3))),
+                      color: AppColors.primary.withValues(alpha: 0.3))),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -361,26 +387,23 @@ class _LaunchDialog extends StatelessWidget {
                     ]))),
               const SizedBox(height: 6),
               const Text('Appuie sur le code pour copier',
-                style: TextStyle(
-                  color: AppColors.textMuted, fontSize: 11)),
+                style: TextStyle(color: AppColors.textMuted,
+                  fontSize: 11)),
               const SizedBox(height: 20),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 14)),
+                    padding: const EdgeInsets.symmetric(vertical: 14)),
                   onPressed: () {
                     Navigator.pop(context);
-                    Navigator.push(context,
-                      MaterialPageRoute(
-                        builder: (_) => LiveSessionScreen(
-                          sessionId: sessionId,
-                          code: code,
-                          quiz: quiz)));
+                    Navigator.push(context, MaterialPageRoute(
+                      builder: (_) => LiveSessionScreen(
+                        sessionId: sessionId,
+                        code: code,
+                        quiz: quiz)));
                   },
-                  icon: const Icon(Icons.play_arrow_rounded,
-                    size: 22),
+                  icon: const Icon(Icons.play_arrow_rounded, size: 22),
                   label: const Text('Démarrer le Quiz',
                     style: TextStyle(fontSize: 16,
                       fontWeight: FontWeight.w700)))),
