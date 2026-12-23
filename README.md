@@ -1,46 +1,103 @@
 <div align="center">
 
-# 📊 SAP Performance Dashboard
+# ⚡ QuizLive
 
-**Analyser la performance d’un système SAP et repérer les temps de réponse anormaux.**
+### Application mobile de quiz multijoueur en temps réel
 
-![Python](https://img.shields.io/badge/Python-4A1538) ![Streamlit](https://img.shields.io/badge/Streamlit-D6457F) ![Statut](https://img.shields.io/badge/Statut-Prototype-8E2F63)
+![Flutter](https://img.shields.io/badge/Flutter-4A1538?style=for-the-badge&logo=flutter&logoColor=white) ![Dart](https://img.shields.io/badge/Dart-8E2F63?style=for-the-badge&logo=dart&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-D6457F?style=for-the-badge&logo=firebase&logoColor=white)
 
-Stage en Data Science et dashboarding · Avaxia Group · 2025
+[📱 Aperçu](#-aperçu) · [✨ Fonctionnalités](#-fonctionnalités) · [🏗️ Architecture](#️-architecture) · [🚀 Lancer](#-lancer-le-projet)
 
 </div>
 
-> 🔒 **Confidentialité :** les données et le code source appartiennent à l’entreprise et ne sont pas publiés. Ce dépôt présente uniquement des aperçus du prototype, sans nom d’utilisateur.
+---
 
-## 🎯 Objectif
+## 🎯 Le projet
 
-Transformer les traces techniques d’un système SAP en indicateurs lisibles, pour voir quand le système est chargé et quelles transactions méritent une analyse.
+Un présentateur anime un quiz, plusieurs joueurs le rejoignent avec un code et répondent depuis leur téléphone. Cloud Firestore synchronise les questions et les scores en direct.
 
-## ✨ Modules
+**Points clés :** 📱 Flutter · ⚡ temps réel · 👥 multi-utilisateur · 🔐 deux rôles · 🏆 classement
 
-| Module | Question traitée |
+## 📱 Aperçu
+
+<table>
+  <tr>
+    <th>Connexion</th><th>Création du quiz</th><th>Question en direct</th><th>Classement</th>
+  </tr>
+  <tr>
+    <td><img src="connexion.png" alt="Écran de connexion" width="220"></td>
+    <td><img src="creation.png" alt="Création d’un quiz" width="220"></td>
+    <td><img src="question.png" alt="Question en direct" width="220"></td>
+    <td><img src="classement.png" alt="Classement des joueurs" width="220"></td>
+  </tr>
+</table>
+
+## ✨ Fonctionnalités
+
+| 🎤 Présentateur | 🙋 Participant |
 |---|---|
-| Mémoire | Où la mémoire est-elle consommée ? |
-| Transactions utilisateurs | Quels usages sollicitent le plus le système ? |
-| Statistiques horaires | À quelles heures la charge est-elle la plus forte ? |
-| Base de données (Hitlist) | Quels rapports coûtent le plus en temps et en appels ? |
-| Work processes | Comment se comportent les processus SAP ? |
-| Traces SQL | Quelles requêtes prennent le plus de temps ? |
-| Utilisateurs | Comment se répartissent les types de comptes ? |
-| Détection d’anomalies | Quels temps de réponse dépassent le seuil ? |
+| Créer, modifier et supprimer des quiz à choix multiples | Rejoindre une session avec un code à 6 chiffres |
+| Définir les points et la durée indiquée par question | Répondre aux questions en direct |
+| Lancer une session avec code et QR code | Marquer des points à chaque bonne réponse |
+| Passer d’une question à l’autre | Consulter ses résultats et le classement |
 
-## 🖼️ Aperçu du prototype
+Les deux profils disposent d’une inscription et d’une connexion par e-mail.
 
-### Détection d’anomalies
-Le seuil est calculé à partir de la moyenne et de l’écart-type des temps de réponse, avec un multiplicateur réglable.
+## 🔄 Déroulement d’une partie
 
-![Réglage du seuil](captures/seuil-anomalies.png)
-![Anomalies mises en évidence](captures/detection-anomalies.png)
+```mermaid
+sequenceDiagram
+    participant P as Présentateur
+    participant F as Cloud Firestore
+    participant J as Participant
+    P->>F: Crée une session (code à 6 chiffres)
+    J->>F: Rejoint avec le code
+    P->>F: Affiche la question suivante
+    F-->>J: Mise à jour en direct
+    J->>F: Envoie la réponse et les points
+    F-->>P: Réponses et scores à jour
+```
 
-### Charge du système
-![Appels physiques par tranche horaire](captures/statistiques-horaires.png)
-![Tranches horaires les plus chargées](captures/charge-io.png)
+## 🏗️ Architecture
+
+| Élément | Choix |
+|---|---|
+| Application | Flutter (Dart) |
+| Gestion d’état de l’authentification | Provider |
+| Service d’authentification | Firebase Authentication, via `AuthService` |
+| Données et temps réel | Cloud Firestore |
+
+```text
+lib/
+├── models/     # Quiz, questions, utilisateurs
+├── screens/    # Authentification, présentateur, participant
+├── services/   # Authentification
+├── theme/      # Thèmes clair et sombre
+└── widgets/    # Composants réutilisables
+```
+
+## 🚀 Lancer le projet
+
+Prérequis : Flutter et un projet Firebase avec l’authentification e-mail et Firestore activés.
+
+```bash
+git clone https://github.com/farahghazouani/quiz_app.git
+cd quiz_app
+flutter pub get
+flutterfire configure
+flutter run
+```
+
+## 🛣️ Prochaines étapes
+
+- Compte à rebours actif avec verrouillage des réponses
+- Règles de sécurité Firestore et calcul des scores côté serveur
+- Tests automatisés
 
 ---
 
-**Auteure :** [Farah Ghazouani](https://github.com/farahghazouani) · [LinkedIn](https://www.linkedin.com/in/farah-ghazouani/)
+<div align="center">
+
+**Farah Ghazouani** · [GitHub](https://github.com/farahghazouani) · [LinkedIn](https://www.linkedin.com/in/farah-ghazouani/)
+
+</div>
