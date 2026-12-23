@@ -6,7 +6,7 @@
 
 ![Flutter](https://img.shields.io/badge/Flutter-4A1538?style=for-the-badge&logo=flutter&logoColor=white) ![Dart](https://img.shields.io/badge/Dart-8E2F63?style=for-the-badge&logo=dart&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-D6457F?style=for-the-badge&logo=firebase&logoColor=white)
 
-[📱 Aperçu](#-aperçu) · [✨ Fonctionnalités](#-fonctionnalités) · [🏗️ Architecture](#️-architecture) · [🚀 Lancer](#-lancer-le-projet)
+[✨ Fonctionnalités](#-fonctionnalités) · [🏗️ Architecture](#️-architecture) · [🚀 Lancer](#-lancer-le-projet)
 
 </div>
 
@@ -17,20 +17,6 @@
 Un présentateur anime un quiz, plusieurs joueurs le rejoignent avec un code et répondent depuis leur téléphone. Cloud Firestore synchronise les questions et les scores en direct.
 
 **Points clés :** 📱 Flutter · ⚡ temps réel · 👥 multi-utilisateur · 🔐 deux rôles · 🏆 classement
-
-## 📱 Aperçu
-
-<table>
-  <tr>
-    <th>Connexion</th><th>Création du quiz</th><th>Question en direct</th><th>Classement</th>
-  </tr>
-  <tr>
-    <td><img src="connexion.png" alt="Écran de connexion" width="220"></td>
-    <td><img src="creation.png" alt="Création d’un quiz" width="220"></td>
-    <td><img src="question.png" alt="Question en direct" width="220"></td>
-    <td><img src="classement.png" alt="Classement des joueurs" width="220"></td>
-  </tr>
-</table>
 
 ## ✨ Fonctionnalités
 
