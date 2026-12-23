@@ -36,7 +36,7 @@ Un présentateur anime un quiz, plusieurs joueurs le rejoignent avec un code et 
 
 | 🎤 Présentateur | 🙋 Participant |
 |---|---|
-| Créer, modifier et supprimer des quiz à choix multiples | Rejoindre une session avec un code à 6 chiffres |
+| Créer, modifier et supprimer des quiz à choix multiples | Rejoindre une session avec un code à 6 chiffres, avant le début |
 | Définir les points et la durée indiquée par question | Répondre aux questions en direct |
 | Lancer une session avec code et QR code | Marquer des points à chaque bonne réponse |
 | Passer d’une question à l’autre | Consulter ses résultats et le classement |
@@ -58,6 +58,21 @@ sequenceDiagram
     F-->>P: Réponses et scores à jour
 ```
 
+## 🧩 Ce que ce projet démontre
+
+- **Synchronisation en temps réel** : les écrans écoutent le document de session avec les flux Firestore (`snapshots()`).
+- **Modélisation NoSQL** : la session regroupe le code, l’état de la partie, les questions, les participants et les réponses.
+- **Mises à jour concurrentes** : les scores sont ajoutés avec `FieldValue.increment`.
+- **Parcours par rôle** : le présentateur et le participant arrivent sur des écrans différents.
+
+## 🗃️ Modèle de données
+
+| Collection | Contenu principal |
+|---|---|
+| `users` | Nom, e-mail, rôle |
+| `quizzes` | Titre et questions |
+| `sessions` | Code, statut, question courante, participants, réponses |
+
 ## 🏗️ Architecture
 
 | Élément | Choix |
@@ -69,9 +84,11 @@ sequenceDiagram
 
 ```text
 lib/
-├── models/     # Quiz, questions, utilisateurs
+├── models/     # Quiz et utilisateurs
 ├── screens/    # Authentification, présentateur, participant
 ├── services/   # Authentification
+├── constants/  # Couleurs et textes
+├── utils/      # Validation et fonctions utilitaires
 ├── theme/      # Thèmes clair et sombre
 └── widgets/    # Composants réutilisables
 ```
@@ -88,7 +105,7 @@ flutterfire configure
 flutter run
 ```
 
-## 🛣️ Prochaines étapes
+## 🛣️ Limites actuelles et prochaines étapes
 
 - Compte à rebours actif avec verrouillage des réponses
 - Règles de sécurité Firestore et calcul des scores côté serveur
