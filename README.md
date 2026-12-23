@@ -91,13 +91,7 @@ flutterfire configure
 flutter run
 ```
 
-## 🛣️ Limites actuelles et prochaines étapes
 
-- Compte à rebours actif avec verrouillage des réponses
-- Règles de sécurité Firestore et calcul des scores côté serveur
-- Tests automatisés
-
----
 
 <div align="center">
 
